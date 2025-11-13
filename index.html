@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Visa Para Turista - Proyecto</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,700|Roboto:400,500">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', 'Roboto', sans-serif;
+      background: #fff;
+      color: #2c3e50;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-bottom: 2px solid #c62a18;
+      padding: 0.5em 2em;
+    }
+    header img {
+      height: 60px;
+      margin-right: 1em;
+    }
+    h1 {
+      color: #234798;
+      font-size: 2.2em;
+    }
+    .section {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s, transform 1s;
+      max-width: 800px;
+      margin: 2em auto;
+      padding: 2em;
+      background: #f7f7fb;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(44, 62, 80, 0.10);
+    }
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section h2 {
+      color: #c62a18;
+      font-size: 1.5em;
+      margin-bottom: 0.5em;
+    }
+    .section p {
+      font-size: 1.13em;
+      line-height: 1.8;
+    }
+    .boton {
+      display: inline-block;
+      margin-top: 1em;
+      padding: 0.7em 1.2em;
+      background: #234798;
+      color: #fff;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.2s;
+      text-decoration: none;
+    }
+    .boton:hover {
+      background: #e74c3c;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="Logo VPT.jpg" alt="VPT Logo">
+    <h1>PROYECTO BD - VISA PARA TURISTA</h1>
+  </header>
+  
+  <div id="sections">
+    <!-- Modal para explicación técnica -->
+<div id="modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(34,71,152,0.15); justify-content:center; align-items:center; z-index:1000;">
+  <div style="background:#fff; border-radius:16px; box-shadow:0 6px 32px rgba(44,62,80,0.21); max-width:400px; max-height:80vh; padding:2em; position:relative; overflow-y:auto;">
+    <span id="modal-cerrar" style="position:absolute; top:12px; right:16px; font-size:1.5em; color:#e74c3c; cursor:pointer;">&times;</span>
+    <h3 style="color:#e74c3c; margin-bottom:1em;" id="modal-titulo">Explicación Técnica</h3>
+    <div id="modal-contenido" style="color:#234798; font-size:1.13em; line-height:1.7;"></div>
+  </div>
+</div>
+
+    <!-- Sección 1 -->
+    <section class="section">
+      <h2><strong>1. SITUACIÓN ACTUAL</strong></h2>
+      <p>
+        Actualmente VPT gestiona los clientes y solicitudes en varias hojas de Google Sheets. Esto genera trabajo manual, riesgos de duplicados y exposición de datos sensibles.
+      </p>
+      <div class="kpi">
+          <div class="item">- ~3,000 registros actuales</div>
+          <div class="item">- Múltiples hojas por país</div>
+          <div class="item">- Procesos manuales repetitivos</div>
+          <div class="item">- Pérdida de información</div>
+        </div>
+        <p>
+        Queremos organizar la información, proteger los datos sensibles y automatizar tareas básicas para avanzar hacia un sistema profesional y escalable.
+        </p>
+      <a href="#" class="boton" onclick="mostrarDetalle(event, 0)">Ver explicación técnica</a>
+    </section>
+
+    <!-- Sección 2 -->
+    <section class="section">
+      <h2>2. ALCANCE DE LA FASE 0</h2>
+      <p>
+        En la Fase 0 se realizará un diagnóstico completo de las hojas de cálculo actuales de VPT para entender cómo se manejan los datos y los flujos de trabajo, identificar información sensible y definir medidas de seguridad. <br>
+        A partir de esto, se diseñará y construirá una base de datos profesional en la nube con estructura optimizada, roles y permisos definidos, y respaldo automático. Se migrarán todos los datos de forma limpia y validada, conectando los formularios de Google para que la información se cargue automáticamente en la nueva base.  <br>
+        Finalmente, se documentará todo el proceso técnico y operativo, dejando la infraestructura lista para futuras fases como el desarrollo de la aplicación, panel de administración y automatizaciones avanzadas
+      </p>
+      <a href="#" class="boton" onclick="mostrarDetalle(event, 1)">Ver explicación técnica</a>
+    </section>
+
+    <!-- Sección 3 -->
+    <section class="section">
+      <h2>3. ROADMAP COMPLETO DEL SISTEMA (Visión a Futuro) </h2>
+      <p>
+        El roadmap del sistema plantea una evolución por fases: primero se crea y documenta la base de datos profesional con toda la información migrada; luego se desarrolla una API segura con autenticación y roles definidos para conectar los diferentes módulos; posteriormente se construye la aplicación web con panel de gestión, métricas y control de clientes y trámites; más adelante se incorporan automatizaciones, notificaciones y reportes integrados; y finalmente se realizan optimizaciones técnicas y mejoras de experiencia de usuario para asegurar la escalabilidad y el crecimiento del sistema a largo plazo.
+      </p>
+      <a href="#" class="boton" onclick="mostrarDetalle(event, 2)">Ver explicación técnica</a>
+    </section>
+
+    <!-- Sección 4 -->
+    <section class="section">
+      <h2>4. ENTREGABLES CONCRETOS DE FASE 1 </h2>
+      <p>
+        Al finalizar la Fase 1 se entregará toda la documentación técnica y operativa del sistema, incluyendo el diseño completo de la base de datos, los diagramas, el diccionario de datos y los reportes de migración y validación. <br>
+        Se dispondrá de un repositorio con todos los scripts de creación, migración e integración con Google Forms, junto con guías y manuales en PDF para uso, respaldo y mantenimiento. Además, quedará implementada la base de datos en la nube con los registros migrados y validados, los accesos configurados de forma segura y un documento de entrega con los resultados y la firma de conformidad.
+      </p>
+      <a href="#" class="boton" onclick="mostrarDetalle(event, 3)">Ver explicación técnica</a>
+    </section>
+
+    <!-- Sección 5 -->
+    <section class="section">
+      <h2>5. METODOLOGÍA DE TRABAJO</h2>
+      <p>
+        El proyecto se desarrollará con una metodología ágil e iterativa, trabajando en sprints semanales con entregas parciales, reuniones de seguimiento y demostraciones para validar avances y aplicar mejoras continuas según el feedback. <br> 
+        La comunicación se mantendrá a través de canales rápidos como WhatsApp, con un repositorio compartido para el código, documentación actualizada en línea y acceso al entorno de desarrollo para revisiones y validaciones constantes.
+      </p>
+      <a href="#" class="boton" onclick="mostrarDetalle(event, 4)">Ver explicación técnica</a>
+    </section>
+
+    <!-- Sección 6 -->
+    <section class="section">
+      <h2>6. STACK TECNOLÓGICO RECOMENDADO</h2>
+      <p>
+        La base de datos se construirá con una herramienta segura y confiable que garantiza que la información se guarde correctamente y sin errores. <br>
+        Estará alojada en un servicio en la nube (Supabase) que se encarga de los respaldos automáticos y de mantener todo actualizado sin necesidad de servidores propios. <br> 
+        Los datos actuales se pasarán con programas que automatizan el proceso para evitar errores, y los formularios de Google se conectarán directamente para que la información se guarde sola. <br> 
+        Todo el trabajo quedará registrado en una plataforma compartida donde se controlan los cambios y se guarda la documentación del proyecto.
+      </p>
+      <a href="#" class="boton" onclick="mostrarDetalle(event ,5)">Ver explicación técnica</a>
+    </section>
+
+    <!-- Sección 7 -->
+    <section class="section">
+      <h2>7. SEGURIDAD Y CONTROL DE ACCESO</h2>
+      <p>
+        La información del sistema estará protegida con altos estándares de seguridad. Todos los datos viajarán y se guardarán de forma cifrada, para evitar accesos no autorizados. Cada persona solo podrá ver la información que le corresponda según su rol dentro de la empresa, y se llevará un registro de todos los cambios realizados. <br>
+        Además, se aplicarán controles que limitan la visibilidad de los datos sensibles y se preparará la base para futuras funciones de acceso seguro en la aplicación web.
+      </p>
+      <a href="#" class="boton" onclick="mostrarDetalle(event, 6)">Ver explicación técnica</a>
+    </section>
+
+    <!-- Sección 8 -->
+    <section class="section">
+      <h2>8. RIESGOS Y MITIGACIONES</h2>
+      <p>
+        Se identifican algunos riesgos principales y cómo se controlarán. Para evitar la pérdida de información durante la migración, se harán copias de seguridad y pruebas antes de mover los datos definitivos. En caso de inconsistencias en las hojas actuales, se limpiarán y validarán con ayuda del equipo. <br>
+        Para reducir la resistencia al cambio, se comunicará claramente el valor del nuevo sistema y se ofrecerá capacitación, manteniendo las hojas de cálculo como respaldo temporal. <br>
+        Finalmente, los datos sensibles estarán protegidos desde el inicio con cifrado, control de accesos y registros de auditoría.
+      </p>
+      <a href="#" class="boton" onclick="mostrarDetalle(event, 7)">Ver explicación técnica</a>
+    </section>
+
+    <!-- Sección 9 -->
+    <section class="section">
+      <h2>FUNDAMENTACIÓN TÉCNICA DE LA PROPUESTA</h2>
+      <p>
+        La propuesta se basa en decisiones sólidas que garantizan una base de datos segura, estable y fácil de ampliar en el futuro. Se eligió una plataforma confiable que automatiza tareas técnicas y permite concentrarse en el funcionamiento de la empresa. El plan reduce riesgos como pérdida de datos o resistencia al cambio mediante copias de seguridad, capacitación y documentación clara. <br>
+        El diseño está pensado para crecer sin necesidad de rehacer el sistema, proteger la información sensible y mantener un registro completo de todas las acciones. Con esta primera fase, Visa Para Turista obtendrá la mayor parte del valor del proyecto: información organizada, procesos más rápidos y una notable reducción de errores y tareas manuales.
+      </p>
+      <a href="#" class="boton" onclick="mostrarDetalle(event, 8)">Ver explicación técnica</a>
+    </section>
+
+  </div>
+  <script>
+    // Scroll Reveal Animación
+    function revealSections() {
+      const sections = document.querySelectorAll('.section');
+      const scrollPos = window.scrollY + window.innerHeight;
+      sections.forEach(section => {
+        if (section.offsetTop < scrollPos - 50) {
+          section.classList.add('visible');
+        }
+      });
+    }
+    document.addEventListener('scroll', revealSections);
+    window.onload = revealSections;
+
+    // Ventana modal simple para explicación técnica
+    function mostrarDetalle(event, indice) {
+      if (event) event.preventDefault();
+  const detalles = [
+  `<strong>1. RESUMEN EJECUTIVO</strong> <br><br>
+
+<strong>1.1 Situación actual </strong> <br><br>
+La empresa maneja actualmente ~3,000 registros de clientes y trámites migratorios en múltiples archivos de Google Sheets, con procesos manuales de: <br>
+
+<strong>*</strong> Registro de solicitudes desde Google Forms <br>
+<strong>*</strong> Asignación manual de responsables <br>
+<strong>*</strong> Copiado y pegado de datos entre hojas <br>
+<strong>*</strong> Control de acceso informal (compartir hojas completas) <br>
+<strong>*</strong> Riesgo de pérdida de información y duplicados <br>
+<strong>*</strong> Fallas en seguridad de datos personales y vista de data sensible para todos quienes acceden a la base de datos. <br><br>
+
+<strong>1.2 Objetivo del proyecto completo</strong> <br><br>
+
+Desarrollar un sistema web profesional que automatice la gestión de trámites migratorios con: <br>
+<strong>-</strong> Base de datos relacional segura <br>
+<strong>-</strong> Control de acceso por roles (Comercial, Trámites, Gerencia u otros que se definan) <br>
+<strong>-</strong> Automatización de flujos de trabajo <br>
+<strong>-</strong> Gestión documental <br>
+<strong>-</strong> Reportes y métrias en tiempo real <br><br>
+
+<strong> Enfoque de esta propuesta: FASE 0 </strong> <br><br>
+
+Esta propuesta se enfoca en sentar las bases técnicas sólidas del sistema: <br>
+
+<strong>*</strong> Diseño profesional de la base de  <br>
+<strong>*</strong> Migración completa y validada de datos existentes <br>
+<strong>*</strong> Infraestructura lista para desarrollar sobre ella <br>
+<strong>*</strong> Documentación técnica para futuras fases <br><br>
+
+<strong>¿Por qué empezar por aquí?</strong> <br><br>
+Sin una base de datos bien diseñada, cualquier desarrollo posterior será frágil, costoso de mantener y propenso a errores. Esta fase es la inversión más crítica del proyecto.`
+,
+    `<strong>2. ALCANCE DE LA FASE 0 </strong> <br><br>
+
+<strong> LO QUE SE ENTREGA EN FASE 0 </strong> <br><br>
+
+<strong> 2.1 Análisis y Diseño de la Base de Datos </strong> <br><br>
+
+<strong> ● Levantamiento de información actual </strong> <br><br>
+
+<strong>○</strong> Análisis detallado de todas las hojas de Google Sheets existentes <br>
+<strong>○</strong> Identificación de flujos de trabajo actuales <br>
+<strong>○</strong> Mapeo de datos: qué información se maneja y cómo se relaciona <br>
+<strong>○</strong> Identificación de datos sensibles y requisitos de seguridad <br><br>
+
+<strong> ● Diseño del modelo de datos </strong> <br><br>
+
+<strong>○</strong> Diagrama Entidad-Relación (ERD) profesional <br>
+<strong>○</strong> Esquema relacional normalizado <br>
+<strong>○</strong> Definición de tablas, campos, tipos de datos y relaciones <br>
+<strong>○</strong> Índices para optimización de consultas <br>
+<strong>○</strong> Estrategia de auditoría (quién modificó qué y cuándo) <br><br>
+
+<strong> ● Definición de seguridad </strong> <br><br>
+
+<strong>○</strong> Identificación de datos sensibles (pasaportes, documentos personales) <br>
+<strong>○</strong> Estrategia de cifrado para datos en reposo <br>
+<strong>○</strong> Definición de roles y permisos a nivel de base de datos <br>
+<strong>○</strong> Políticas de acceso (RLS - Row Level Security) <br><br>
+
+<strong> 2.2 Infraestructura de Base de Datos </strong> <br><br>
+
+<strong> ● Configuración del entorno </strong> <br><br>
+
+<strong>○</strong> Selección y justificación del motor de BD (PostgreSQL recomendado) <br>
+<strong>○</strong> Configuración de instancia en servicio cloud gestionado (Supabase/Railway/Render) <br>
+<strong>○</strong> Configuración de backups automáticos <br><br>
+
+<strong> ● Implementación del esquema </strong> <br><br>
+
+<strong>○</strong> Scripts DDL (CREATE TABLE) ejecutables <br>
+<strong>○</strong> Creación de vistas para roles específicos <br>
+<strong>○</strong> Implementación de triggers y funciones necesarias <br>
+<strong>○</strong> Configuración de Row Level Security (RLS) <br><br>
+
+<strong> 2.3 Migración de Datos </strong> <br><br>
+
+<strong> ● Preparación de datos </strong> <br><br>
+
+<strong>○</strong> Exportación completa de Google Sheets (backup) <br>
+<strong>○</strong> Limpieza de datos: duplicados, formatos inconsistentes <br>
+<strong>○</strong> Normalización: fechas, teléfonos, identificaciones <br>
+<strong>○</strong> Documento de mapeo: Google Sheets → Nuevas tablas <br><br>
+
+<strong> ● Proceso de migración </strong> <br><br>
+
+<strong>○</strong> Scripts automatizados de migración (Python/Node.js u otro lenguaje) <br>
+<strong>○</strong> Validación de integridad referencial <br>
+<strong>○</strong> Logs detallados de importación <br>
+<strong>○</strong> Muestreo aleatorio para verificación de precisión <br><br>
+
+<strong> ● Validación post-migración </strong> <br><br>
+
+<strong>○</strong> Conteo de registros (origen vs destino) <br>
+<strong>○</strong> Validación de relaciones (clientes → solicitudes → documentos) <br>
+<strong>○</strong> Reporte de inconsistencias y resolución <br>
+<strong>○</strong> Firma de conformidad en la migración <br><br>
+
+<strong> 2.4 Integración Básica con Google Forms </strong> <br><br>
+
+<strong> ● Automatización de captura </strong> <br><br>
+
+<strong>○</strong> Script (Apps Script) que recibe respuestas de Google Forms <br>
+<strong>○</strong> Inserción automática en base de datos vía API REST <br>
+<strong>○</strong> Validación de datos en el momento de inserción <br>
+<strong>○</strong> Manejo de errores y notificaciones <br><br>
+
+<strong> ● Pruebas funcionales </strong> <br><br>
+
+<strong>○</strong> Caso de prueba: nuevo cliente desde formulario → registro en BD <br>
+<strong>○</strong> Verificación de datos correctos en tablas relacionadas <br>
+<strong>○</strong> Documentación del flujo <br><br>
+
+<strong> 2.5 Documentación </strong> <br><br>
+
+<strong> ● Documentación técnica </strong> <br><br>
+
+<strong>○</strong> Manual de arquitectura de la base de datos <br>
+<strong>○</strong> Diccionario de datos (descripción de cada tabla y campo) <br>
+<strong>○</strong> Diagramas ERD en alta resolución <br>
+<strong>○</strong> Scripts SQL comentados <br>
+<strong>○</strong> Guía de acceso y conexión a la base de datos <br><br>
+
+<strong> ● Documentación operativa </strong> <br><br>
+
+<strong>○</strong> Procedimiento de backup y restore <br>
+<strong>○</strong> Checklist de validación de datos <br>
+<strong>○</strong> Guía de troubleshooting básico <br>
+<strong>○</strong> Hoja de mapeo Google Sheets → Tablas BD <br><br>
+
+<strong> ● Repositorio de código </strong> <br><br>
+
+<strong>○</strong> Scripts de migración en repositorio Git <br>
+<strong>○</strong> Scripts de integración con Google Forms <br>
+<strong>○</strong> README con instrucciones de uso <br><br>
+
+<strong>LO QUE NO SE INCLUYE EN FASE 0 </strong> <br><br>
+
+<strong>●</strong> Desarrollo de aplicación web (frontend) <br>
+<strong>●</strong> Desarrollo de API REST completa <br>
+<strong>●</strong> Sistema de autenticación de usuarios <br>
+<strong>●</strong> Panel de administración web <br>
+<strong>●</strong> Reportes y dashboards <br>
+<strong>●</strong> Sistema de notificaciones automatizadas <br> 
+<strong>●</strong> Almacenamiento de archivos (documentos PDF, imágenes) <br>
+<strong>●</strong> Aplicación móvil <br><br>
+<strong>Nota:</strong> Estos elementos se desarrollarán en fases posteriores sobre la base de datos ya implementada. <br><br>
+`
+,
+    `<strong>3. ROADMAP COMPLETO DEL SISTEMA </strong> <br><br>
+Para que tengamos visibilidad del proyecto completo, este es el roadmap sugerido: <br><br>
+
+<strong> 3.1: Base de Datos y Migración </strong> <br><br>
+
+<strong>●</strong> Duración: A definir <br> 
+<strong>●</strong> Resultado: Base de Datos profesional con datos migrados y documentación <br><br>
+
+<strong> 3.2: API Backend y Autenticación </strong> <br><br>
+
+<strong>●</strong> Duración estimada: A definir <br>
+<strong>●</strong> Desarrollo de API REST (Node.js/Python) <br>
+<strong>●</strong> Sistema de autenticación y autorización (JWT) y Endpoints CRUD para todas las entidades <br>
+<strong>●</strong> Implementación de roles (Comercial, Trámites, Gerencia) <br>
+<strong>●</strong> Testing y documentación de API <br><br>
+
+<strong> 3.3: Aplicación Web - Módulo de Gestión </strong> <br><br>
+
+<strong>●</strong> Duración estimada: A definir <br>
+<strong>●</strong> Panel de administración web <br>
+<strong>●</strong> Dashboard con métricas clave <br>
+<strong>●</strong> CRUD de clientes, solicitudes y trámites con búsqueda y filtros avanzados <br>
+<strong>●</strong> Gestión de tareas y asignaciones y Carga de documentos <br><br>
+
+<strong> 3.4: Automatizaciones y Reportes </strong> <br><br>
+
+<strong>●</strong> Duración estimada: A definir <br>
+<strong>●</strong> Asignación automática de responsables <br>
+<strong>●</strong> Notificaciones por email/Slack <br>
+<strong>●</strong> Reportes exportables (PDF, Excel) <br>
+<strong>●</strong> Integración con Google Workspace <br><br>
+
+<strong> 3.5: Optimizaciones y Escalabilidad </strong> <br><br>
+
+<strong>●</strong> Duración estimada: A definir <br>
+<strong>●</strong> Optimización de consultas y Caché de datos frecuentes <br>
+<strong>●</strong> Mejoras de UI/UX basadas en feedback <br>
+<strong>●</strong> Documentación de usuario final <br><br>`
+,
+`<strong> 4. ENTREGABLES CONCRETOS DE FASE 1 </strong> <br><br>
+
+Al finalizar Fase 1, se entregará: <br><br> 
+
+<strong> Paquete de documentación </strong> <br><br>
+
+<strong> 4.1. Documento de Arquitectura de BD (PDF) </strong> </br><br>
+
+<strong>○</strong> Análisis de situación actual <br>
+<strong>○</strong> Decisiones de diseño y justificaciones <br>
+<strong>○</strong> Diagramas ERD (conceptual, lógico, físico) <br>
+<strong>○</strong> Diccionario completo de datos <br><br>
+
+<strong> 4.2. Manual de Migración (PDF) </strong> <br><br>
+
+<strong>○</strong> Proceso ejecutado paso a paso <br>
+<strong>○</strong> Reporte de validación de datos <br>
+<strong>○</strong> Estadísticas de migración <br>
+<strong>○</strong> Resolución de inconsistencias <br><br>
+
+<strong> 4.3. Guías Operativas (PDF) </strong> <br><br>
+
+<strong>○</strong> Procedimiento de backup/restore <br>
+<strong>○</strong> Guía de acceso a la base de datos <br>
+<strong>○</strong> Checklist de validación periódica <br><br>
+
+
+<strong> Código y Scripts </strong> <br><br>
+
+<strong> 4.4. Repositorio Git </strong> <br><br>
+
+<strong>○</strong> Scripts SQL de creación de esquema (DDL) <br>
+<strong>○</strong> Scripts de migración (Python/Node.js) <br>
+<strong>○</strong> Script de integración con Google Forms <br>
+<strong>○</strong> Tests de validación <br>
+<strong>○</strong> README completo con instrucciones <br><br>
+
+<strong> Base de Datos en Producción </strong> <br><br>
+
+<strong> 4.5. Infraestructura configurada </strong> <br><br>
+
+<strong>○</strong> Base de datos PostgreSQL en servicio cloud (si se obtiene el servicio Cloud) <br>
+<strong>○</strong> ~3,000 registros migrados y validados ○ Backups automáticos configurados <br>
+<strong>○</strong> Credenciales de acceso seguras <br><br>
+
+<strong> Hoja de Mapeo </strong> <br><br>
+
+<strong> 4.6. Google Sheet de mapeo </strong> <br><br>
+
+<strong>○</strong> Columnas actuales → Nuevas tablas <br>
+<strong>○</strong> Campos calculados o derivados <br>
+<strong>○</strong> Datos que no se migran (justificación) <br><br>
+
+<strong> Reporte de Aceptación </strong> <br><br>
+
+<strong> 4.7. Documento de entrega </strong> <br><br>
+
+<strong>○</strong> Checklist de criterios de aceptación <br>
+<strong>○</strong> Resultados de pruebas <br>
+<strong>○</strong> Firma de conformidad <br><br>
+`
+,
+
+`
+<strong> 5. METODOLOGÍA DE TRABAJO </strong> <br><br>
+
+<strong> 5.1 Enfoque Ágil Iterativo </strong> <br><br>
+
+<strong>●</strong> Sprints de 1 semana con entregas parciales <br>
+<strong>●</strong> Reuniones de seguimiento <br>
+<strong>●</strong> Demo al final de cada sprint para validación <br>
+<strong>●</strong> Ajustes continuos basados en feedback <br><br>
+
+<strong> 5.2 Comunicación </strong> <br><br>
+
+<strong>●</strong> Canal de Slack/WhatsApp para consultas rápidas <br>
+<strong>●</strong> Repositorio compartido (GitHub/GitLab) <br>
+<strong>●</strong> Documentación en tiempo real (Google Docs/Notion) <br>
+<strong>●</strong> Acceso a entorno de desarrollo para validaciones <br><br> 
+`
+,
+
+`
+<strong> 6. STACK TECNOLÓGICO RECOMENDADO </strong> <br><br>
+
+<strong> 6.1 Base de Datos </strong> <br><br>
+
+<strong> PostgreSQL 15+ (motor de BD) </strong> <br><br>
+
+<strong> Justificación técnica: </strong> <br>
+PostgreSQL se selecciona como motor de base de datos por cumplir criterios críticos para sistemas de gestión empresarial: conformidad ACID garantiza integridad transaccional, Row Level Security (RLS) implementa políticas de acceso a nivel de fila sin lógica adicional en aplicación, soporte nativo de JSONB permite evolución del esquema sin migraciones costosas, y extensiones como pg_cron facilitan automatizaciones. <br>
+La madurez del ecosistema PostgreSQL (herramientas de backup, replicación, monitoreo) y su rendimiento probado en cargas OLTP lo posicionan como solución empresarial confiable, evitando restricciones al ser de código abierto. <br><br>
+
+<strong> 6.2 Hosting de Base de Datos </strong> <br><br>
+
+<strong> Supabase (PostgreSQL managed con stack complementario) </strong> <br><br>
+
+<strong> Justificación técnica: </strong> <br>
+Supabase proporciona PostgreSQL gestionado eliminando overhead operativo de mantenimiento, backups y parches. Su arquitectura incluye API REST auto-generada (PostgREST), autenticación JWT lista para producción, y storage con CDN. <br>
+Críticamente, la capa de abstracción no introduce dependencias propietarias - el core permanece PostgreSQL estándar, permitiendo migración futura si se requiere. <br><br>
+
+<strong> Alternativas evaluadas: </strong> <br>
+<strong>●</strong> Railway.app: Similar funcionalidad, menor ecosistema de herramientas <br>
+<strong>●</strong> AWS RDS: Mayor control pero requiere gestión de infraestructura adicional <br>
+<strong>●</strong> Render.com: Buena opción, pero menos features integrados que Supabase <br><br>
+
+<strong> 6.3 Migración y Scripts </strong> <br><br>
+
+<strong> Python 3.11+ con librerías </strong> <br><br>
+
+<strong> Alternativa: </strong> Node.js + TypeScript (si el equipo prefiere JavaScript) <br><br>
+
+<strong> 6.4 Integración con Google Forms </strong> <br><br>
+
+<strong> Google Apps Script(JavaScript en la nube de Google) </strong> <br><br>
+
+<strong>●</strong> Se ejecuta automáticamente al enviar formulario <br>
+<strong>●</strong> Sin necesidad de servidor propio <br>
+<strong>●</strong> Acceso directo a servicios de Google <br>
+<strong>●</strong> Puede llamar APIs REST (Supabase) <br><br>
+
+<strong> 6.5 Control de Versiones </strong> <br><br>
+
+<srong> Git + GitHub/GitLab </srong> <br><br>
+
+<strong>●</strong> Repositorio privado para scripts <br>
+<strong>●</strong> Control de versiones de esquema de BD <br>
+<strong>●</strong> Documentación en Markdown <br><br>
+`
+,
+`
+<strong> 7. SEGURIDAD Y CONTROL DE ACCESO </strong> <br><br>
+
+<strong> 7.1 Principios de seguridad </strong> <br><br>
+
+<strong>●</strong> Cifrado en tránsito: Todas las conexiones usan TLS/SSL <br>
+<strong>●</strong> Cifrado en reposo: Datos sensibles cifrados en la BD <br>
+<strong>●</strong> Mínimo privilegio: Cada rol solo accede a lo necesario <br>
+<strong>●</strong> Auditoría completa: Registro de todas las modificaciones <br><br>
+
+<strong> 7.2 Implementación técnica </strong> <br><br>
+
+<strong>●</strong> Row Level Security (RLS) en PostgreSQL para filtrar datos según rol <br>
+<strong>●</strong> Vistas específicas para cada rol que ocultan columnas sensibles <br>
+<strong>●</strong> Funciones de cifrado (pgcrypto) para datos sensibles <br>
+<strong>●</strong> Tokens de sesión con expiración (para fases futuras de app web) <br><br>
+`
+,
+`
+<strong> 8. RIESGOS Y MITIGACIONES </strong> <br><br>
+
+<strong> Riesgo de Probabilidad de Impacto, Mitigación o Pérdida de datos en migración: </strong> Media Crítico <br><br>
+
+<strong>-</strong> Backups múltiples antes de migrar <br>
+<strong>-</strong> Migración en ambiente de pruebas primero <br>
+<strong>-</strong> Validación por muestreo estadístico Datos inconsistentes en Sheets Alta Medio <br>
+<strong>-</strong> Limpieza manual asistida <br>
+<strong>-</strong> Definir reglas de normalización <br>
+<strong>-</strong> Involucrar usuario clave en validación Resistencia al cambio del equipo Media Alto <br>
+<strong>-</strong> Comunicación temprana de beneficios <br>
+<strong>-</strong> Mantener Google Sheets como backup temporal <br>
+<strong>-</strong> Capacitación práctica Exposición de datos sensibles Baja Crítico <br>
+<strong>-</strong> Cifrado de campos sensibles <br>
+<strong>-</strong> RLS estricto desde día 1 <br>
+<strong>-</strong> Auditoría de todos los accesos<br><br>
+`
+,
+`
+<strong> FUNDAMENTACIÓN TÉCNICA DE LA PROPUESTA </strong> <br><br>
+
+<sttrong> Decisiones arquitectónicas fundamentadas </strong> <br><br>
+
+La selección de PostgreSQL como motor de base de datos responde a criterios técnicos específicos: capacidad transaccional ACID, escalabilidad horizontal mediante particionamiento, soporte nativo de JSON para flexibilidad futura, y ecosistema maduro de herramientas de backup y replicación. <br>
+Supabase como plataforma gestionada reduce significativamente el overhead operativo inicial, permitiendo enfoque en lógica de la empresa. <br><br>
+
+<strong> Gestión de riesgos </strong> <br><br>
+ 
+La metodología propuesta mitiga los riesgos comunes en proyectos de migración: pérdida de datos (backups múltiples + dry-run), resistencia al cambio (capacitación estructurada + SOPs), y deuda técnica (documentación exhaustiva + código mantenible). Cada entregable está diseñado considerando el ciclo de vida completo del sistema. <br><br>
+
+<strong> Enfoque en mantenibilidad y escalabilidad </strong> <br><br>
+
+<strong> El diseño contempla evolución futura: <strong><br>
+
+<strong>-</strong> Esquema normalizado que permite extensión sin refactorización mayor <br>
+<strong>-</strong> Separación de datos sensibles que facilita cumplimientos normativos <br>
+<strong>-</strong> Auditoría completa que garantiza trazabilidad <br>
+<strong>-</strong> Vistas por rol que simplifican el control de acceso. <br><br>
+
+La arquitectura propuesta escala de 3,000 a 100,000+ registros sin cambios estructurales. <br><br>
+
+<strong> ROI demostrable </strong> <br><br>
+
+La Inversión en Fase 0 representa 15-20% del costo total del sistema, pero entrega 60-70% del valor: datos organizados, riesgos mitigados. <br> 
+Empresas similares reportan reducción del 40-60% en tiempo de procesamiento manual y disminución del 80% en errores de captura tras la implementación de una base de datos estructurada. <br><br>
+
+<strong> Transformemos nuestra operación de Google Sheets en un sistema profesional, seguro y escalable. </strong>
+`
+];
+
+  document.getElementById('modal-contenido').innerHTML = detalles[indice];
+  document.getElementById('modal').style.display = 'flex';
+}
+
+document.getElementById('modal-cerrar').addEventListener('click', function() {
+  document.getElementById('modal').style.display = 'none';
+});
+
+  </script>
+</body>
+</html>
